@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "playerName": "Aarav Sharma",
+    "gameTitle": "Neon Kart Arena",
+    "partySize": 2,
+    "status": "waiting",
+    "notes": "Prefers adjacent stations.",
+    "createdAt": "2026-07-30T10:00:00.000Z",
+    "updatedAt": "2026-07-30T10:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "playerName": "Meera Singh",
+    "gameTitle": "Galaxy Quest VR",
+    "partySize": 4,
+    "status": "notified",
+    "notes": "Contacted at the front desk.",
+    "createdAt": "2026-07-30T10:05:00.000Z",
+    "updatedAt": "2026-07-30T10:12:00.000Z"
+  },
+  {
+    "id": 3,
+    "playerName": "Kabir Verma",
+    "gameTitle": "Strike Zone",
+    "partySize": 1,
+    "status": "seated",
+    "notes": "Station 08 assigned.",
+    "createdAt": "2026-07-30T10:10:00.000Z",
+    "updatedAt": "2026-07-30T10:18:00.000Z"
+  }
+]

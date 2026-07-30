@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Accessible Game Waitlist CRUD API dashboard built with Node.js and Express.">
+  <title>Game Waitlist | CRUD API</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-content">
+      <div>
+        <p class="eyebrow">Sprint 09 · ENG-96576</p>
+        <h1>Game Waitlist</h1>
+      </div>
+      <div class="api-status" aria-label="API status">
+        <span class="status-dot" aria-hidden="true"></span>
+        Express REST API
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-layout">
+    <section class="hero panel" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Operations Console</p>
+        <h2 id="hero-title">Manage every guest without spreadsheets</h2>
+        <p>Create, search, update, and remove waitlist records through a structured REST API.</p>
+      </div>
+      <dl class="metrics" aria-label="API capabilities">
+        <div><dt>Methods</dt><dd>GET · POST · PUT · DELETE</dd></div>
+        <div><dt>Route parameter</dt><dd><code>/api/games/:id</code></dd></div>
+      </dl>
+    </section>
+
+    <div id="alert" class="alert" role="alert" aria-live="assertive" hidden></div>
+
+    <section class="panel" aria-labelledby="form-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Primary action</p>
+          <h2 id="form-title">Add a waitlist entry</h2>
+        </div>
+        <button id="cancel-edit" class="button button-secondary" type="button" hidden>Cancel edit</button>
+      </div>
+
+      <form id="game-form" novalidate>
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="playerName">Player name <span aria-hidden="true">*</span></label>
+            <input id="playerName" name="playerName" type="text" maxlength="60" autocomplete="name" required aria-describedby="playerName-error">
+            <span id="playerName-error" class="form-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="gameTitle">Game title <span aria-hidden="true">*</span></label>
+            <input id="gameTitle" name="gameTitle" type="text" maxlength="80" required aria-describedby="gameTitle-error">
+            <span id="gameTitle-error" class="form-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="partySize">Party size <span aria-hidden="true">*</span></label>
+            <input id="partySize" name="partySize" type="number" min="1" max="20" step="1" inputmode="numeric" required aria-describedby="partySize-error">
+            <span id="partySize-error" class="form-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="status">Status <span aria-hidden="true">*</span></label>
+            <select id="status" name="status" required aria-describedby="status-error">
+              <option value="waiting">Waiting</option>
+              <option value="notified">Notified</option>
+              <option value="seated">Seated</option>
+            </select>
+            <span id="status-error" class="form-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field-group field-group-wide">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes" rows="3" maxlength="240" aria-describedby="notes-help notes-error"></textarea>
+            <div class="field-meta">
+              <span id="notes-help">Maximum 240 characters.</span>
+              <span id="notes-count" aria-live="polite">0 / 240</span>
+            </div>
+            <span id="notes-error" class="form-error" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <button id="submit-button" class="button button-primary" type="submit">Add to waitlist</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="waitlist-title">
+      <div class="section-heading waitlist-heading">
+        <div>
+          <p class="eyebrow">Live records</p>
+          <h2 id="waitlist-title">Current waitlist</h2>
+        </div>
+        <button id="refresh-button" class="button button-secondary" type="button">Refresh</button>
+      </div>
+
+      <form id="search-form" class="search-form" role="search">
+        <div class="field-group search-field">
+          <label for="search">Search records</label>
+          <input id="search" name="search" type="search" maxlength="100" placeholder="Player, game, status, or notes">
+        </div>
+        <button class="button button-primary" type="submit">Search</button>
+        <button id="clear-search" class="button button-secondary" type="button">Clear</button>
+      </form>
+
+      <p id="result-summary" class="result-summary" role="status" aria-live="polite"></p>
+
+      <div id="loading" class="loading" role="status" aria-live="polite" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        Loading waitlist data…
+      </div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <h3>No data found</h3>
+        <p>Try a different search or add the first waitlist entry.</p>
+      </div>
+
+      <div id="table-wrapper" class="table-wrapper">
+        <table>
+          <caption class="visually-hidden">Game waitlist records</caption>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Player</th>
+              <th scope="col">Game</th>
+              <th scope="col">Party</th>
+              <th scope="col">Status</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="game-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="routes-title">
+      <p class="eyebrow">Technical reference</p>
+      <h2 id="routes-title">REST endpoints</h2>
+      <div class="route-list">
+        <code>GET /api/games</code>
+        <code>GET /api/games/:id</code>
+        <code>POST /api/games</code>
+        <code>PUT /api/games/:id</code>
+        <code>DELETE /api/games/:id</code>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Game Waitlist CRUD API · Accessible and keyboard navigable</div>
+  </footer>
+</body>
+</html>
